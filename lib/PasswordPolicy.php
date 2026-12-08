@@ -95,8 +95,10 @@ class PasswordPolicy implements Interfaces\Controller {
             );
         }
 
+        $password_pwned = Security::check_password_pwnd_status( $password );
+
         // Password can't be one of breached ones.
-        if ( Security::check_password_pwnd_status( $password ) ) {
+        if ( $password_pwned && is_wp_error( $errors ) ) {
             $errors->add(
                 'pass',
                 apply_filters(
@@ -105,7 +107,7 @@ class PasswordPolicy implements Interfaces\Controller {
                 )
             );
         }
-        else {
+        elseif ( ! $password_pwned ) {
             Security::update_compromise_notification( $user_data->ID, false );
         }
 

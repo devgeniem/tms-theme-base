@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+- Fix fatal error on the password reset form when a breached password is submitted
+
 ## [1.73.5] - 2026-11-09
 
 - TMS-1295: Add a check for the contact post status
